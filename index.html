@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LANCÔME 蘭蔻｜尋找你的命定精華露</title>
+    <!-- 引入優雅的襯線體與無襯線體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- 全域變數與主題配色 (奢華黑金與玫瑰金) --- */
+        :root {
+            --bg-dark: #0f0d10;
+            --bg-card: rgba(25, 22, 26, 0.85);
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --rose-gold: #e0a999;
+            --text-main: #f5f5f5;
+            --text-muted: #b0a8a3;
+            --accent-red: #e64949;
+            --glass-border: rgba(212, 175, 55, 0.25);
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(224, 169, 153, 0.12) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* 背景漂浮光點動畫 */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--gold-light);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.3; }
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* --- 主容器設計 --- */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 680px;
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        /* 品牌 Header */
+        .brand-header {
+            margin-bottom: 30px;
+        }
+
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            letter-spacing: 6px;
+            color: var(--gold-light);
+            margin-bottom: 6px;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .brand-subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--rose-gold);
+            text-transform: uppercase;
+        }
+
+        /* --- 畫面切換動畫 --- */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInSlide 0.5s forwards;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 歡迎畫面 --- */
+        .intro-title {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .intro-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        /* 按鈕樣式 */
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa801f 100%);
+            background-size: 200% auto;
+            color: #1a150b;
+            border: none;
+            padding: 16px 42px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+
+        .btn-gold:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold-light);
+            border: 1px solid var(--gold-primary);
+            padding: 12px 30px;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            margin-top: 16px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* --- 進度條 --- */
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--rose-gold), var(--gold-light));
+            transition: width 0.5s ease;
+        }
+
+        .question-step {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold-primary);
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        /* 選項卡片 */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 18px 22px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: var(--transition-smooth);
+            color: var(--text-main);
+        }
+
+        .option-card:hover {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: var(--gold-primary);
+            transform: translateX(6px);
+        }
+
+        .option-icon {
+            font-size: 1.5rem;
+            width: 44px;
+            height: 44px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid var(--glass-border);
+        }
+
+        .option-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .option-title {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .option-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- 結果畫面 --- */
+        .result-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-light);
+            border: 1px solid var(--gold-primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .product-showcase {
+            background: #ffffff;
+            color: #222;
+            border-radius: 20px;
+            padding: 28px 20px;
+            margin: 20px 0 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-visual {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-brand {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: #666;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .price-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .discount-tag {
+            background: var(--accent-red);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .original-price {
+            color: #888;
+            text-decoration: line-through;
+            font-size: 0.95rem;
+        }
+
+        .sale-price {
+            color: var(--accent-red);
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .recommend-reason {
+            background: #f8f5f0;
+            border-left: 3px solid var(--gold-primary);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #444;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(212, 175, 55, 0.2);
+            border-top-color: var(--gold-light);
+            border-radius: 50%;
+            margin: 30px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 響應式微調 */
+        @media (max-width: 480px) {
+            .app-container {
+                padding: 30px 20px;
+            }
+            .brand-logo {
+                font-size: 1.6rem;
+            }
+            .question-text {
+                font-size: 1.15rem;
+            }
+            .option-card {
+                padding: 14px 16px;
+            }
+        }
+
+        /* --- 聯繫表單 Modal 彈窗樣式 --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 8, 12, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-primary);
+            border-radius: 20px;
+            padding: 30px 26px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            text-align: left;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--gold-light);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: var(--gold-primary);
+        }
+
+        .form-input[readonly] {
+            color: var(--rose-gold);
+            background: rgba(212, 175, 55, 0.08);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景漂浮金粉光點 -->
+    <div class="particles" id="particles"></div>
+
+    <!-- 主互動卡片 -->
+    <div class="app-container">
+        <div class="brand-header">
+            <div class="brand-logo">LANCÔME</div>
+            <div class="brand-subtitle">Paris • Skincare Lab</div>
+        </div>
+
+        <!-- 畫面 1：歡迎頁面 -->
+        <div id="screen-start" class="screen active">
+            <div style="margin-bottom: 20px;">
+                <!-- 奢華玫瑰 SVG 圖示 -->
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="30" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <path d="M32 14C32 14 22 22 22 30C22 35.5228 26.4772 40 32 40C37.5228 40 42 35.5228 42 30C42 22 32 14 32 14Z" stroke="#f3e5ab" stroke-width="2" fill="rgba(212,175,55,0.2)"/>
+                    <path d="M32 22V50M32 44C28 42 24 44 24 44M32 40C36 38 40 40 40 40" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1 class="intro-title">遇見你的命定精華露</h1>
+            <p class="intro-desc">
+                只需回答 3 個簡單的肌膚狀態問題，<br>
+                為您精準配對最適合的蘭蔻國際航空版明星修護精露，<br>
+                解鎖專屬於您的高奢透亮秘訣。
+            </p>
+            <button class="btn-gold" onclick="startQuiz()">開始肌膚檢測</button>
+        </div>
+
+        <!-- 畫面 2：測驗題目 -->
+        <div id="screen-quiz" class="screen">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="question-step" id="question-step">Question 01 / 03</div>
+            <h2 class="question-text" id="question-text">問題載入中...</h2>
+            <div class="options-grid" id="options-grid">
+                <!-- 選項由 JS 動態產生 -->
+            </div>
+        </div>
+
+        <!-- 畫面 3：分析載入中 -->
+        <div id="screen-loading" class="screen">
+            <div class="loading-spinner"></div>
+            <h2 class="question-text" style="margin-bottom: 10px;">正在為您分析肌膚需求...</h2>
+            <p class="intro-desc">為您配對最適合的蘭蔻命定精華露</p>
+        </div>
+
+        <!-- 畫面 4：測驗結果 -->
+        <div id="screen-result" class="screen">
+            <div class="result-badge" id="result-badge">專屬推薦</div>
+            <h2 class="intro-title" id="result-headline" style="margin-bottom: 12px;">為您找到命定精華露！</h2>
+
+            <div class="product-showcase">
+                <div class="product-visual" id="product-visual"></div>
+                <div class="product-brand">LANCÔME</div>
+                <div class="product-name" id="product-name"></div>
+                <div class="price-box">
+                    <span class="discount-tag" id="product-discount"></span>
+                    <span class="original-price" id="product-original"></span>
+                    <span class="sale-price" id="product-sale"></span>
+                </div>
+                <div class="recommend-reason" id="product-reason"></div>
+            </div>
+
+            <button class="btn-gold" onclick="openContactModal()">我有興趣，跟我聯繫</button>
+            <br>
+            <button class="btn-outline" onclick="restartQuiz()">重新測驗</button>
+        </div>
+    </div>
+
+    <!-- 聯繫表單 Modal -->
+    <div id="contact-modal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeContactModal()">&times;</button>
+            <h3 style="color: var(--gold-light); font-size: 1.25rem; margin-bottom: 6px;">專人聯繫保留優惠</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px;">請留下您的聯絡資訊，我們將盡快與您聯繫。</p>
+            
+            <form id="contact-form" onsubmit="submitToSheet(event)">
+                <div class="form-group">
+                    <label class="form-label">配對產品</label>
+                    <input type="text" id="form-product" class="form-input" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">姓名 *</label>
+                    <input type="text" id="form-name" class="form-input" placeholder="請輸入您的稱呼" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">聯絡電話 *</label>
+                    <input type="tel" id="form-phone" class="form-input" placeholder="例如：0912-345-678" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">電子信箱 / LINE ID (選填)</label>
+                    <input type="text" id="form-contact" class="form-input" placeholder="方便我們發送優惠詳情">
+                </div>
+                <button type="submit" id="submit-btn" class="btn-gold" style="width: 100%; padding: 14px;">送出資料</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 自訂提示訊息框 (替代 alert) -->
+    <div id="toast" style="position: fixed; bottom: 24px; background: #2a241d; border: 1px solid #d4af37; color: #f3e5ab; padding: 12px 24px; border-radius: 50px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 300;">
+        已為您將此優惠組合加入關注清單！
+    </div>
+
+    <script>
+        // --- 1. 產品資料庫 (對應圖片中的三款商品) ---
+        const products = {
+            genifique: {
+                id: 'genifique',
+                name: '(預購) LANCOME 蘭蔻 超極限肌因精華露 150ml <國際航空版>',
+                discount: '-40%',
+                originalPrice: 'TWD$2,500',
+                salePrice: 'TWD$1,499',
+                badge: '⚡ 穩定修護・日常首選',
+                headline: '為肌膚注入強大穩定力！',
+                reason: '您的肌膚需要即時的舒緩、保濕與屏障修護。<strong>超極限肌因精華露</strong>質地輕盈好吸收，能快速穩定不穩定膚況、改善暗沉與毛孔粗大，是日常打底與輕齡保養的最高 CP 值入門首選！',
+                // 黑金小黑瓶 SVG 插畫
+                svg: `
+                <svg viewBox="0 0 140 160" width="140" height="160" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="blackBottle" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#0a0a0c"/>
+                            <stop offset="40%" stop-color="#2c2c38"/>
+                            <stop offset="70%" stop-color="#111115"/>
+                            <stop offset="100%" stop-color="#050507"/>
+                        </linearGradient>
+                        <linearGradient id="silverCap" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#888"/>
+                            <stop offset="30%" stop-color="#f5f5f5"/>
+                            <stop offset="70%" stop-color="#bbb"/>
+                            <stop offset="100%" stop-color="#555"/>
+                        </linearGradient>
+                        <linearGradient id="glassBottom" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1a1a22" stop-opacity="0.9"/>
+                            <stop offset="100%" stop-color="#d8dce3" stop-opacity="0.6"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- 瓶蓋 -->
+                    <rect x="46" y="14" width="48" height="24" rx="4" fill="url(#silverCap)"/>
+                    <rect x="44" y="36" width="52" height="5" fill="#222"/>
+                    <!-- 瓶身 -->
+                    <rect x="42" y="41" width="56" height="108" rx="10" fill="url(#blackBottle)"/>
+                    <rect x="42" y="105" width="56" height="44" rx="10" fill="url(#glassBottom)"/>
+                    <!-- 品牌字樣 -->
+                    <text x="70" y="64" font-family="serif" font-size="8" fill="#fff" text-anchor="middle" letter-spacing="1.5">LANCÔME</text>
+                    <circle cx="70" cy="96" r="4" fill="#e0e0e0" opacity="0.8"/>
+                    <text x="70" y="118" font-family="sans-serif" font-size="5" fill="#fff" text-anchor="middle" letter-spacing="0.5">GÉNIFIQUE</text>
+                    <text x="70" y="126" font-family="sans-serif" font-size="4.5" fill="#ddd" text-anchor="middle">LOTION</text>
+                </svg>`
+            },
+            absolueSingle: {
+                id: 'absolueSingle',
+                name: '(預購) LANCOME 絕對完美永生玫瑰修護精露 150ml <國際航空版>',
+                discount: '-64%',
+                originalPrice: 'TWD$6,200',
+                salePrice: 'TWD$2,249',
+                badge: '🌹 頂級抗老・初探奢華',
+                headline: '綻放如絲緞般的玫瑰澎潤光！',
+                reason: '您追求更進階的抗老撫紋與深度滋潤。<strong>絕對完美永生玫瑰修護精露（單瓶裝）</strong>蘊含高濃度玫瑰萃取，讓您以不到四折的驚喜價格，輕鬆體驗蘭蔻頂級系列的奢華修護能量！',
+                // 單瓶金緻玫瑰精露 SVG 插畫
+                svg: `
+                <svg viewBox="0 0 140 160" width="140" height="160" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldBottle" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#c9954c"/>
+                            <stop offset="35%" stop-color="#f7dca4"/>
+                            <stop offset="65%" stop-color="#e3b66b"/>
+                            <stop offset="100%" stop-color="#a87431"/>
+                        </linearGradient>
+                        <linearGradient id="goldCap" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#b8860b"/>
+                            <stop offset="35%" stop-color="#fff3d1"/>
+                            <stop offset="100%" stop-color="#9e6d1c"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- 瓶蓋 -->
+                    <rect x="46" y="14" width="48" height="24" rx="4" fill="url(#goldCap)"/>
+                    <rect x="44" y="36" width="52" height="5" fill="#9e6d1c"/>
+                    <!-- 瓶身 -->
+                    <rect x="40" y="41" width="60" height="108" rx="10" fill="url(#goldBottle)"/>
+                    <!-- 反光質感 -->
+                    <rect x="46" y="45" width="8" height="98" rx="4" fill="#fff" opacity="0.25"/>
+                    <!-- 品牌字樣 -->
+                    <text x="70" y="64" font-family="serif" font-size="8" fill="#4a3008" text-anchor="middle" letter-spacing="1.5" font-weight="bold">LANCÔME</text>
+                    <text x="70" y="96" font-family="serif" font-size="6.5" fill="#4a3008" text-anchor="middle" letter-spacing="1" font-weight="bold">ABSOLUE</text>
+                    <text x="70" y="106" font-family="sans-serif" font-size="4.5" fill="#5e3e0c" text-anchor="middle">ROSE 80</text>
+                </svg>`
+            },
+            absolueDuo: {
+                id: 'absolueDuo',
+                name: '(預購) LANCOME 絕對完美永生玫瑰修護精露 150ml 雙入組 <國際航空版>',
+                discount: '-65%',
+                originalPrice: 'TWD$12,400',
+                salePrice: 'TWD$4,399',
+                badge: '👑 行家必囤・極致省錢',
+                headline: '頂級修護不間斷，現省超過 8 千元！',
+                reason: '您非常重視抗老修護的連續性，也懂得精打細算！<strong>絕對完美永生玫瑰修護精露（雙入組）</strong>是全場折扣最深的航空版超值組（-65%），單瓶換算下來只要 TWD$2,199，囤貨與濕敷都不心疼！',
+                // 雙瓶金緻玫瑰精露 SVG 插畫
+                svg: `
+                <svg viewBox="0 0 180 160" width="170" height="160" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldBottle2" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#c9954c"/>
+                            <stop offset="35%" stop-color="#f7dca4"/>
+                            <stop offset="65%" stop-color="#e3b66b"/>
+                            <stop offset="100%" stop-color="#a87431"/>
+                        </linearGradient>
+                        <linearGradient id="goldCap2" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#b8860b"/>
+                            <stop offset="35%" stop-color="#fff3d1"/>
+                            <stop offset="100%" stop-color="#9e6d1c"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- 左瓶 -->
+                    <g transform="translate(-4, 0)">
+                        <rect x="30" y="18" width="44" height="22" rx="4" fill="url(#goldCap2)"/>
+                        <rect x="28" y="38" width="48" height="4" fill="#9e6d1c"/>
+                        <rect x="24" y="42" width="56" height="102" rx="9" fill="url(#goldBottle2)"/>
+                        <rect x="30" y="46" width="7" height="92" rx="3.5" fill="#fff" opacity="0.25"/>
+                        <text x="52" y="64" font-family="serif" font-size="7" fill="#4a3008" text-anchor="middle" font-weight="bold">LANCÔME</text>
+                        <text x="52" y="92" font-family="serif" font-size="5.5" fill="#4a3008" text-anchor="middle" font-weight="bold">ABSOLUE</text>
+                    </g>
+                    <!-- 右瓶 -->
+                    <g transform="translate(8, 6)">
+                        <rect x="96" y="18" width="44" height="22" rx="4" fill="url(#goldCap2)"/>
+                        <rect x="94" y="38" width="48" height="4" fill="#9e6d1c"/>
+                        <rect x="90" y="42" width="56" height="102" rx="9" fill="url(#goldBottle2)"/>
+                        <rect x="96" y="46" width="7" height="92" rx="3.5" fill="#fff" opacity="0.25"/>
+                        <text x="118" y="64" font-family="serif" font-size="7" fill="#4a3008" text-anchor="middle" font-weight="bold">LANCÔME</text>
+                        <text x="118" y="92" font-family="serif" font-size="5.5" fill="#4a3008" text-anchor="middle" font-weight="bold">ABSOLUE</text>
+                    </g>
+                    <!-- 雙入徽章 -->
+                    <circle cx="148" cy="24" r="16" fill="#e64949"/>
+                    <text x="148" y="28" font-family="sans-serif" font-size="9" fill="#fff" text-anchor="middle" font-weight="bold">2入組</text>
+                </svg>`
+            }
+        };
+
+        // --- 2. 測驗題目設計 ---
+        const questions = [
+            {
+                step: 'Question 01 / 03',
+                text: '你現在最想改善的肌膚困擾是什麼？',
+                options: [
+                    {
+                        icon: '💧',
+                        title: '暗沉疲憊、膚況不穩定',
+                        desc: '希望肌膚恢復透亮光澤、細緻毛孔並穩定保濕',
+                        scores: { genifique: 3, absolueSingle: 0, absolueDuo: 0 }
+                    },
+                    {
+                        icon: '✨',
+                        title: '乾燥缺水、初老細紋',
+                        desc: '追求深層滋潤、提升彈潤度與頂級玫瑰修護',
+                        scores: { genifique: 0, absolueSingle: 2, absolueDuo: 2 }
+                    }
+                ]
+            },
+            {
+                step: 'Question 02 / 03',
+                text: '你平常使用精華露（化妝水）的習慣是？',
+                options: [
+                    {
+                        icon: '🌸',
+                        title: '早晚適量輕拍打底',
+                        desc: '喜歡輕盈舒適的保養步驟，先入手一瓶體驗看看',
+                        scores: { genifique: 1, absolueSingle: 3, absolueDuo: 0 }
+                    },
+                    {
+                        icon: '🧖‍♀️',
+                        title: '習慣豪邁濕敷、用量較大',
+                        desc: '喜歡一次備齊囤貨，或是想與家人朋友一起分享',
+                        scores: { genifique: 0, absolueSingle: 0, absolueDuo: 4 }
+                    }
+                ]
+            },
+            {
+                step: 'Question 03 / 03',
+                text: '這次購物，你最在意的考量點是什麼？',
+                options: [
+                    {
+                        icon: '🏷️',
+                        title: '親民好入手的甜甜價',
+                        desc: '預算控制在 TWD$1,500 上下，輕鬆擁有專櫃品質',
+                        scores: { genifique: 3, absolueSingle: 0, absolueDuo: 0 }
+                    },
+                    {
+                        icon: '💎',
+                        title: '想以超值價格初探頂級系列',
+                        desc: '預算 TWD$2,500 內，用超划算的單瓶價體驗奢華保養',
+                        scores: { genifique: 0, absolueSingle: 3, absolueDuo: 1 }
+                    },
+                    {
+                        icon: '🔥',
+                        title: '追求全場最低折扣、極致划算',
+                        desc: '不在意總價，只在意折數最深（-65%），買到賺到！',
+                        scores: { genifique: 0, absolueSingle: 0, absolueDuo: 4 }
+                    }
+                ]
+            }
+        ];
+
+        // --- 3. 遊戲狀態管理 ---
+        let currentQuestionIndex = 0;
+        let userScores = { genifique: 0, absolueSingle: 0, absolueDuo: 0 };
+        let currentRecommendedProductName = '';
+        // 【已替換為您部署好的 Google Apps Script 網頁應用程式網址】
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwrL2wDVxBVqRHyps-bhIksS9gsxJx3P-U2kvhefoExqch1u5FN2moPK5DDVn7HBByq/exec';
+
+        // 切換畫面共用函式
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // 開始測驗
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            userScores = { genifique: 0, absolueSingle: 0, absolueDuo: 0 };
+            renderQuestion();
+            switchScreen('screen-quiz');
+        }
+
+        // 渲染當前題目
+        function renderQuestion() {
+            const q = questions[currentQuestionIndex];
+            document.getElementById('question-step').textContent = q.step;
+            document.getElementById('question-text').textContent = q.text;
+            
+            // 更新進度條
+            const progressPercent = ((currentQuestionIndex) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // 產生選項卡片
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const card = document.createElement('div');
+                card.className = 'option-card';
+                card.onclick = () => handleOptionSelect(opt.scores);
+                card.innerHTML = `
+                    <div class="option-icon">${opt.icon}</div>
+                    <div class="option-content">
+                        <div class="option-title">${opt.title}</div>
+                        <div class="option-desc">${opt.desc}</div>
+                    </div>
+                `;
+                optionsGrid.appendChild(card);
+            });
+        }
+
+        // 處理選項點擊
+        function handleOptionSelect(scores) {
+            userScores.genifique += scores.genifique;
+            userScores.absolueSingle += scores.absolueSingle;
+            userScores.absolueDuo += scores.absolueDuo;
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                renderQuestion();
+            } else {
+                // 進度條拉滿並進入分析動畫
+                document.getElementById('progress-bar').style.width = '100%';
+                setTimeout(() => {
+                    switchScreen('screen-loading');
+                    // 模擬分析時間 1.2 秒後顯示結果
+                    setTimeout(showResult, 1200);
+                }, 250);
+            }
+        }
+
+        // 計算並顯示結果
+        function showResult() {
+            // 找出分數最高的產品
+            let bestKey = 'genifique';
+            let maxScore = -1;
+
+            for (const [key, score] of Object.entries(userScores)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    bestKey = key;
+                }
+            }
+
+            const resultProduct = products[bestKey];
+            currentRecommendedProductName = resultProduct.name;
+
+            document.getElementById('result-badge').textContent = resultProduct.badge;
+            document.getElementById('result-headline').textContent = resultProduct.headline;
+            document.getElementById('product-visual').innerHTML = resultProduct.svg;
+            document.getElementById('product-name').textContent = resultProduct.name;
+            document.getElementById('product-discount').textContent = resultProduct.discount;
+            document.getElementById('product-original').textContent = resultProduct.originalPrice;
+            document.getElementById('product-sale').textContent = resultProduct.salePrice;
+            document.getElementById('product-reason').innerHTML = resultProduct.reason;
+
+            switchScreen('screen-result');
+        }
+
+        // 重新測驗
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        // 顯示 Toast 提示訊息
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.transform = 'translateY(0)';
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.transform = 'translateY(100px)';
+                toast.style.opacity = '0';
+            }, 3200);
+        }
+
+        // 開啟聯繫表單 Modal
+        function openContactModal() {
+            document.getElementById('form-product').value = currentRecommendedProductName;
+            document.getElementById('contact-modal').classList.add('active');
+        }
+
+        // 關閉聯繫表單 Modal
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('active');
+        }
+
+        // 送出表單至 Google 試算表 (使用 text/plain 避開 CORS Preflight)
+        async function submitToSheet(event) {
+            event.preventDefault();
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '資料傳送中...';
+
+            const payload = {
+                name: document.getElementById('form-name').value.trim(),
+                phone: document.getElementById('form-phone').value.trim(),
+                contact: document.getElementById('form-contact').value.trim(),
+                product: document.getElementById('form-product').value.trim()
+            };
+
+            try {
+                // 使用 text/plain;charset=utf-8 作為簡單請求，避免瀏覽器發送 OPTIONS 預檢請求造成 CORS 錯誤
+                const response = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                if (result.status === 'success') {
+                    showToast('✨ 資料已送出！專人將盡快與您聯繫');
+                    document.getElementById('contact-form').reset();
+                    closeContactModal();
+                } else {
+                    showToast('送出失敗：' + (result.message || '請稍後再試'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('連線發生錯誤，請確認 GAS 網址是否正確設定');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '送出資料';
+            }
+        }
+
+        // --- 4. 背景漂浮金粉特效 ---
+        function initParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 24;
+
+            for (let i = 0; i < particleCount; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                
+                const size = Math.random() * 4 + 2;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${Math.random() * 100}%`;
+                p.style.animationDuration = `${Math.random() * 8 + 7}s`;
+                p.style.animationDelay = `${Math.random() * 10}s`;
+                
+                container.appendChild(p);
+            }
+        }
+
+        // 初始化
+        window.onload = initParticles;
+    </script>
+</body>
+</html>
